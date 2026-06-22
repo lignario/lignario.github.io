@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unirme a un grupo — Gastos Compartidos</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f7f5; color: #1c2b24;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; margin: 0; padding: 24px; box-sizing: border-box;
+    }
+    .card {
+      background: white; border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      max-width: 420px; width: 100%; padding: 32px; text-align: center;
+    }
+    .icon {
+      width: 72px; height: 72px; background: #2E7D5B; border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px; color: white; font-size: 40px; font-weight: bold;
+    }
+    h1 { font-size: 1.3rem; margin: 0 0 4px; }
+    p { color: #5a6b62; line-height: 1.5; }
+    .code {
+      font-size: 1.6rem; font-weight: 700; letter-spacing: 3px;
+      background: #f4f7f5; border-radius: 10px; padding: 12px; margin: 12px 0;
+    }
+    .btn {
+      display: block; background: #2E7D5B; color: white; text-decoration: none;
+      font-weight: 600; padding: 14px; border-radius: 28px; margin: 10px 0;
+    }
+    .btn.secondary { background: white; color: #2E7D5B; border: 1.5px solid #2E7D5B; }
+    .note { font-size: 0.8rem; color: #8a978f; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">$</div>
+    <h1>Te invitaron a un grupo</h1>
+    <p>Gastos Compartidos · tu código de invitación:</p>
+    <div class="code" id="code">------</div>
+    <a class="btn" id="openApp" href="#">Abrir en la app</a>
+    <a class="btn secondary" href="https://github.com/lignario/gastos-compartidos/releases/latest/download/gastos-compartidos.apk">Descargar la app (Android)</a>
+    <p class="note">
+      Si todavía no tenés la app: descargala, registrate y volvé a tocar este
+      mismo enlace para unirte automáticamente. O ingresá el código de arriba
+      desde "Unirme a un grupo con código".
+    </p>
+  </div>
+  <script>
+    var params = new URLSearchParams(location.search);
+    var code = (params.get('code') || '').toUpperCase();
+    document.getElementById('code').textContent = code || '------';
+    var open = document.getElementById('openApp');
+    open.href = 'https://lignario.github.io/join?code=' + encodeURIComponent(code);
+    open.addEventListener('click', function (e) {
+      // Intent explícito para abrir la app si está instalada.
+      e.preventDefault();
+      window.location.href =
+        'intent://lignario.github.io/join?code=' + encodeURIComponent(code) +
+        '#Intent;scheme=https;package=com.gastos.compartidos;end';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.gastos.compartidos",
+      "sha256_cert_fingerprints": [
+        "81:E5:C6:6A:8B:7A:A5:50:F4:35:31:25:43:CE:92:76:16:E5:F0:24:1B:FA:D4:E7:B1:75:94:42:9B:00:1B:59"
+      ]
+    }
+  }
+]
